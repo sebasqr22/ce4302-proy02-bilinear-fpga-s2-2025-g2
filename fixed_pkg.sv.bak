@@ -1,0 +1,39 @@
+// fixed_pkg.sv
+package fixed_pkg;
+
+  // Píxel de 8 bits sin signo
+  typedef logic [7:0]  pixel_t;
+
+  // Q8.8 con signo (16 bits)
+  typedef logic signed [15:0] q8_8_t;
+
+  // Convierte un u8 a Q8.8 (multiplica por 256)
+  function automatic q8_8_t u8_to_q8_8(input logic [7:0] u);
+    u8_to_q8_8 = q8_8_t'( {8'd0, u} ) <<< 8;
+  endfunction
+
+  // Multiplicación Q8.8 * Q8.8 -> Q8.8
+  function automatic q8_8_t mult_q8_8(
+    input q8_8_t a,
+    input q8_8_t b
+  );
+    logic signed [31:0] tmp;
+    tmp       = a * b;      // Q8.8 * Q8.8 = Q16.16
+    mult_q8_8 = tmp >>> 8;  // bajar a Q8.8 (shift aritmético)
+  endfunction
+
+  // Saturar Q8.8 a u8 con redondeo
+  function automatic logic [7:0] q8_8_to_u8_sat(input q8_8_t x);
+    logic signed [15:0] tmp;
+    // +0.5 para redondear (0.5 = 0x0080)
+    tmp = x + 16'sh0080;
+
+    if (tmp < 0)
+      q8_8_to_u8_sat = 8'd0;
+    else if (tmp > 16'shFF00)
+      q8_8_to_u8_sat = 8'd255;
+    else
+      q8_8_to_u8_sat = tmp[15:8]; // parte entera
+  endfunction
+
+endpackage

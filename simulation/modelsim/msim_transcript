@@ -1,0 +1,85 @@
+# Reading C:/intelFPGA_lite/18.1/modelsim_ase/tcl/vsim/pref.tcl
+# do p2-arqui2_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/18.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2 {C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:35:37 on Nov 13,2025
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2" C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v 
+# -- Compiling module DE1_SOC_golden_top
+# 
+# Top level modules:
+# 	DE1_SOC_golden_top
+# End time: 22:35:37 on Nov 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+cd C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2
+# reading modelsim.ini
+vlog -sv fixed_pkg.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:35:46 on Nov 13,2025
+# vlog -reportprogress 300 -sv fixed_pkg.sv 
+# -- Compiling package fixed_pkg
+# 
+# Top level modules:
+# 	--none--
+# End time: 22:35:46 on Nov 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog -sv bilinear_core.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:35:46 on Nov 13,2025
+# vlog -reportprogress 300 -sv bilinear_core.sv 
+# -- Compiling module bilinear_core
+# -- Importing package fixed_pkg
+# 
+# Top level modules:
+# 	bilinear_core
+# End time: 22:35:46 on Nov 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog -sv bilinear_downscale_seq.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:35:46 on Nov 13,2025
+# vlog -reportprogress 300 -sv bilinear_downscale_seq.sv 
+# -- Compiling module bilinear_downscale_seq
+# -- Importing package fixed_pkg
+# 
+# Top level modules:
+# 	bilinear_downscale_seq
+# End time: 22:35:46 on Nov 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vlog -sv tb_bilinear_downscale_seq.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 22:35:46 on Nov 13,2025
+# vlog -reportprogress 300 -sv tb_bilinear_downscale_seq.sv 
+# -- Compiling module tb_bilinear_downscale_seq
+# -- Importing package fixed_pkg
+# 
+# Top level modules:
+# 	tb_bilinear_downscale_seq
+# End time: 22:35:46 on Nov 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+vsim work.tb_bilinear_downscale_seq
+# vsim work.tb_bilinear_downscale_seq 
+# Start time: 22:35:52 on Nov 13,2025
+# Loading sv_std.std
+# Loading work.fixed_pkg
+# Loading work.tb_bilinear_downscale_seq
+# Loading work.bilinear_downscale_seq
+# Loading work.bilinear_core
+add wave *
+run -all
+# TEST PASS: todos los pixeles coinciden
+# ** Note: $stop    : tb_bilinear_downscale_seq.sv(150)
+#    Time: 295 ns  Iteration: 1  Instance: /tb_bilinear_downscale_seq
+# Break in Module tb_bilinear_downscale_seq at tb_bilinear_downscale_seq.sv line 150
+
+# End time: 22:50:08 on Nov 13,2025, Elapsed time: 0:14:16
+# Errors: 0, Warnings: 0

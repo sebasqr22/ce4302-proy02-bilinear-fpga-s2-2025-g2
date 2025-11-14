@@ -1,0 +1,18 @@
+cd C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2
+
+
+vlog -sv fixed_pkg.sv
+vlog -sv bilinear_core.sv
+vlog -sv bilinear_downscale_seq.sv
+vlog -sv tb_bilinear_downscale_seq.sv
+
+
+
+
+
+vsim work.tb_bilinear_downscale_seq
+add wave *
+run -all
+
+
+
