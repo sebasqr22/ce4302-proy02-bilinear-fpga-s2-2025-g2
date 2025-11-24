@@ -11,7 +11,7 @@ Z0 dC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2
 vbilinear_core
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
 Z2 DXx4 work 9 fixed_pkg 0 22 P@mCBfhP4VK@ncYJ[3Z=G2
-Z3 !s110 1763094946
+Z3 !s110 1763833370
 !i10b 1
 !s100 oFJ70k5m_5C4GIlJaZVEg0
 I10WGzHYO[46<;PA9<8SK>3
@@ -27,7 +27,7 @@ Z5 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z6 !s108 1763094946.000000
+Z6 !s108 1763833370.000000
 !s107 bilinear_core.sv|
 !s90 -reportprogress|300|-sv|bilinear_core.sv|
 !i113 1
@@ -58,6 +58,31 @@ R6
 !i113 1
 o-sv
 R7
+vbilinear_downscale_simd
+R1
+R2
+R3
+!i10b 1
+!s100 Q8FDeF7PAbPXO7?8zlZdQ2
+IQ:oD8Rlb[4PW>Pc0bPO1a1
+R4
+!s105 bilinear_downscale_simd_sv_unit
+S1
+R0
+w1763832773
+8bilinear_downscale_simd.sv
+Fbilinear_downscale_simd.sv
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+!s107 bilinear_downscale_simd.sv|
+!s90 -reportprogress|300|-sv|bilinear_downscale_simd.sv|
+!i113 1
+o-sv
+R7
 Xfixed_pkg
 R1
 R3
@@ -75,7 +100,7 @@ R5
 r1
 !s85 0
 31
-R6
+!s108 1763833369.000000
 !s107 fixed_pkg.sv|
 !s90 -reportprogress|300|-sv|fixed_pkg.sv|
 !i113 1
@@ -84,7 +109,7 @@ R7
 vtb_bilinear_downscale_seq
 R1
 R2
-R3
+!s110 1763094946
 !i10b 1
 !s100 _ahT2UY=ocBbgzE`E4PSG3
 IiLfY`UY2kOIQh@U^[f<GD0
@@ -100,9 +125,34 @@ R5
 r1
 !s85 0
 31
-R6
+!s108 1763094946.000000
 !s107 tb_bilinear_downscale_seq.sv|
 !s90 -reportprogress|300|-sv|tb_bilinear_downscale_seq.sv|
+!i113 1
+o-sv
+R7
+vtb_simd_vs_seq
+R1
+R2
+R3
+!i10b 1
+!s100 dK=68F:h^Fe4@5melJhC51
+IY8K_heVbWh=eSLH:Dng:X3
+R4
+!s105 tb_simd_vs_seq_sv_unit
+S1
+R0
+w1763832360
+8tb_simd_vs_seq.sv
+Ftb_simd_vs_seq.sv
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+!s107 tb_simd_vs_seq.sv|
+!s90 -reportprogress|300|-sv|tb_simd_vs_seq.sv|
 !i113 1
 o-sv
 R7

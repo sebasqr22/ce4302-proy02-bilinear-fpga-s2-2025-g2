@@ -8,26 +8,79 @@ z2
 !i10f 100
 cModel Technology
 Z0 dC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/simulation/modelsim
-vDE1_SOC_golden_top
-!s110 1763094937
+vbilinear_core
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 DXx4 work 9 fixed_pkg 0 22 5bXiG_8ikgdd<c:MZ0PiW3
+Z3 !s110 1763833285
 !i10b 1
-!s100 bXPJWP]c@>Rf0:T705;V:1
-I@I2cgkcoIHYi_h2mLMMLl0
-VDg1SIo80bB@j0V0VzS_@n1
+!s100 oFJ70k5m_5C4GIlJaZVEg0
+IQdLkzOLQn8O3gmgOnc84[0
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+!s105 bilinear_core_sv_unit
+S1
 R0
-w1497051183
-8C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v
-FC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v
-L0 54
-OV;L;10.5b;63
+w1763094876
+8C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_core.sv
+FC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_core.sv
+L0 4
+Z5 OV;L;10.5b;63
 r1
 !s85 0
 31
-!s108 1763094937.000000
-!s107 C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v|
-!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2|C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/DE1_SOC_golden_top.v|
+Z6 !s108 1763833285.000000
+!s107 C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_core.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2|C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_core.sv|
 !i113 1
-o-vlog01compat -work work
-!s92 -vlog01compat -work work +incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2
-tCvgOpt 0
-n@d@e1_@s@o@c_golden_top
+Z7 o-sv -work work
+Z8 !s92 -sv -work work +incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2
+Z9 tCvgOpt 0
+vbilinear_downscale_simd
+R1
+R2
+R3
+!i10b 1
+!s100 Q8FDeF7PAbPXO7?8zlZdQ2
+IzVJf4G<bLC=SHA4a;Sc<@0
+R4
+!s105 bilinear_downscale_simd_sv_unit
+S1
+R0
+w1763832773
+8C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv
+FC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2|C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv|
+!i113 1
+R7
+R8
+R9
+Xfixed_pkg
+R1
+R3
+!i10b 1
+!s100 AH:HP6_M_^4MDnWlQgD0l1
+I5bXiG_8ikgdd<c:MZ0PiW3
+V5bXiG_8ikgdd<c:MZ0PiW3
+S1
+R0
+w1763094869
+8C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fixed_pkg.sv
+FC:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fixed_pkg.sv
+L0 2
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fixed_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2|C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fixed_pkg.sv|
+!i113 1
+R7
+R8
+R9

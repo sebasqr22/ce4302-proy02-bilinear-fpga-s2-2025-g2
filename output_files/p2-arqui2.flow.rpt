@@ -1,5 +1,5 @@
 Flow report for p2-arqui2
-Thu Nov 13 22:34:54 2025
+Sat Nov 22 11:40:38 2025
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -40,16 +40,16 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +---------------------------------+---------------------------------------------+
-; Flow Status                     ; Successful - Thu Nov 13 22:34:54 2025       ;
+; Flow Status                     ; Successful - Sat Nov 22 11:40:38 2025       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; p2-arqui2                                   ;
-; Top-level Entity Name           ; DE1_SOC_golden_top                          ;
+; Top-level Entity Name           ; bilinear_downscale_simd                     ;
 ; Family                          ; Cyclone V                                   ;
 ; Device                          ; 5CSEMA5F31C6                                ;
 ; Timing Models                   ; Final                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                         ;
-; Total registers                 ; 0                                           ;
-; Total pins                      ; 241                                         ;
+; Total registers                 ; 72                                          ;
+; Total pins                      ; 5                                           ;
 ; Total virtual pins              ; 0                                           ;
 ; Total block memory bits         ; 0                                           ;
 ; Total DSP Blocks                ; 0                                           ;
@@ -67,31 +67,31 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/13/2025 22:34:45 ;
+; Start date & time ; 11/22/2025 11:40:28 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; p2-arqui2           ;
 +-------------------+---------------------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------+
-; Flow Non-Default Global Settings                                                                                                   ;
-+-------------------------------------+----------------------------------------+---------------+--------------------+----------------+
-; Assignment Name                     ; Value                                  ; Default Value ; Entity Name        ; Section Id     ;
-+-------------------------------------+----------------------------------------+---------------+--------------------+----------------+
-; COMPILER_SIGNATURE_ID               ; 159000943385228.176309488513460        ; --            ; --                 ; --             ;
-; EDA_OUTPUT_DATA_FORMAT              ; Verilog Hdl                            ; --            ; --                 ; eda_simulation ;
-; EDA_SIMULATION_TOOL                 ; ModelSim-Altera (Verilog)              ; <None>        ; --                 ; --             ;
-; EDA_TIME_SCALE                      ; 1 ps                                   ; --            ; --                 ; eda_simulation ;
-; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --                 ; --             ;
-; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --                 ; --             ;
-; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; DE1_SOC_golden_top ; Top            ;
-; PARTITION_FITTER_PRESERVATION_LEVEL ; -- (Not supported for targeted family) ; --            ; DE1_SOC_golden_top ; Top            ;
-; PARTITION_NETLIST_TYPE              ; -- (Not supported for targeted family) ; --            ; DE1_SOC_golden_top ; Top            ;
-; POWER_BOARD_THERMAL_MODEL           ; None (CONSERVATIVE)                    ; --            ; --                 ; --             ;
-; POWER_PRESET_COOLING_SOLUTION       ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --            ; --                 ; --             ;
-; PROJECT_OUTPUT_DIRECTORY            ; output_files                           ; --            ; --                 ; --             ;
-; TOP_LEVEL_ENTITY                    ; DE1_SOC_golden_top                     ; p2-arqui2     ; --                 ; --             ;
-+-------------------------------------+----------------------------------------+---------------+--------------------+----------------+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                        ;
++-------------------------------------+----------------------------------------+---------------+-------------------------+----------------+
+; Assignment Name                     ; Value                                  ; Default Value ; Entity Name             ; Section Id     ;
++-------------------------------------+----------------------------------------+---------------+-------------------------+----------------+
+; COMPILER_SIGNATURE_ID               ; 159000943385228.176383322811688        ; --            ; --                      ; --             ;
+; EDA_OUTPUT_DATA_FORMAT              ; Verilog Hdl                            ; --            ; --                      ; eda_simulation ;
+; EDA_SIMULATION_TOOL                 ; ModelSim-Altera (Verilog)              ; <None>        ; --                      ; --             ;
+; EDA_TIME_SCALE                      ; 1 ps                                   ; --            ; --                      ; eda_simulation ;
+; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --                      ; --             ;
+; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --                      ; --             ;
+; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; bilinear_downscale_simd ; Top            ;
+; PARTITION_FITTER_PRESERVATION_LEVEL ; -- (Not supported for targeted family) ; --            ; bilinear_downscale_simd ; Top            ;
+; PARTITION_NETLIST_TYPE              ; -- (Not supported for targeted family) ; --            ; bilinear_downscale_simd ; Top            ;
+; POWER_BOARD_THERMAL_MODEL           ; None (CONSERVATIVE)                    ; --            ; --                      ; --             ;
+; POWER_PRESET_COOLING_SOLUTION       ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --            ; --                      ; --             ;
+; PROJECT_OUTPUT_DIRECTORY            ; output_files                           ; --            ; --                      ; --             ;
+; TOP_LEVEL_ENTITY                    ; bilinear_downscale_simd                ; p2-arqui2     ; --                      ; --             ;
++-------------------------------------+----------------------------------------+---------------+-------------------------+----------------+
 
 
 +--------------------------------------------------------------------------------------------------------------------------+
@@ -99,8 +99,8 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:09     ; 1.0                     ; 4781 MB             ; 00:00:20                           ;
-; Total                ; 00:00:09     ; --                      ; --                  ; 00:00:20                           ;
+; Analysis & Synthesis ; 00:00:10     ; 1.0                     ; 4825 MB             ; 00:00:19                           ;
+; Total                ; 00:00:10     ; --                      ; --                  ; 00:00:19                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
