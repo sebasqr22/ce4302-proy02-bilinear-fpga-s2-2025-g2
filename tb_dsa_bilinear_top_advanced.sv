@@ -3,8 +3,7 @@
 
 module tb_dsa_bilinear_top_advanced;
   import fixed_pkg::*;
-
-  // Parámetros (pequeños para simular rápido)
+  
   localparam int IN_W      = 8;
   localparam int IN_H      = 8;
   localparam int SCALE_NUM = 1;
@@ -14,14 +13,10 @@ module tb_dsa_bilinear_top_advanced;
   localparam int OUT_W = (IN_W * SCALE_NUM) / SCALE_DEN;
   localparam int OUT_H = (IN_H * SCALE_NUM) / SCALE_DEN;
 
-  // Direcciones del bus (deben calzar con dsa_bilinear_top)
   localparam [7:0] ADDR_CTRL   = 8'h00;
   localparam [7:0] ADDR_STATUS = 8'h04;
   localparam [7:0] ADDR_CYCLES = 8'h08;
 
-  // --------------------------------------------------------------------------
-  // Señales del DUT
-  // --------------------------------------------------------------------------
   logic        clk;
   logic        rst_n;
   logic        bus_wr, bus_rd;
@@ -48,11 +43,8 @@ module tb_dsa_bilinear_top_advanced;
     .bus_ready (bus_ready)
   );
 
-  // --------------------------------------------------------------------------
-  // Clock & reset
-  // --------------------------------------------------------------------------
   initial clk = 0;
-  always #5 clk = ~clk;  // 100 MHz
+  always #5 clk = ~clk;  
 
   initial begin
     rst_n     = 0;
@@ -63,10 +55,7 @@ module tb_dsa_bilinear_top_advanced;
     #50;
     rst_n = 1;
   end
-
-  // --------------------------------------------------------------------------
-  // Tareas de bus: escritura y lectura
-  // --------------------------------------------------------------------------
+  
   task automatic bus_write(input [7:0] addr, input [31:0] data);
     begin
       @(posedge clk);
@@ -79,7 +68,6 @@ module tb_dsa_bilinear_top_advanced;
       bus_wr    <= 1'b0;
       bus_addr  <= '0;
       bus_wdata <= '0;
-      // bus_ready se enciende el mismo ciclo del write; aquí ya pasó
     end
   endtask
 
@@ -92,13 +80,12 @@ module tb_dsa_bilinear_top_advanced;
 
       @(posedge clk);
       bus_rd   <= 1'b0;
-      // bus_rdata se escribió el ciclo anterior, aquí ya está estable
       data = bus_rdata;
       bus_addr <= '0;
     end
   endtask
 
-  // Helpers para leer STATUS y CYCLES ya decodificados
+  // Helpers para leer STATUS y CYCLES
   task automatic read_status(
     output bit mode_simd,
     output bit busy,
@@ -123,12 +110,6 @@ module tb_dsa_bilinear_top_advanced;
     end
   endtask
 
-  // --------------------------------------------------------------------------
-  // Tareas para inicializar la imagen y para comparar salidas
-  // --------------------------------------------------------------------------
-
-  // Inicializa mem_in de ambos cores con un patrón conocido:
-  //   pixel(y,x) = y*16 + x  (sube por filas)
   task automatic init_image_pattern1();
     int x, y;
     begin
@@ -141,7 +122,6 @@ module tb_dsa_bilinear_top_advanced;
     end
   endtask
 
-  // Inicializa con patrón pseudo-random (semilla fija para reproducibilidad)
   task automatic init_image_pattern2();
     int x, y;
     int seed;
@@ -156,8 +136,6 @@ module tb_dsa_bilinear_top_advanced;
       end
     end
   endtask
-
-  // Copia mem_out de secuencial a un arreglo "golden"
   pixel_t golden_seq [0:OUT_H-1][0:OUT_W-1];
 
   task automatic snapshot_seq_to_golden();
@@ -171,7 +149,6 @@ module tb_dsa_bilinear_top_advanced;
     end
   endtask
 
-  // Compara mem_out de SIMD contra golden_seq
   task automatic compare_simd_vs_golden(string tag);
     int x, y;
     int errors;
@@ -196,11 +173,6 @@ module tb_dsa_bilinear_top_advanced;
     end
   endtask
 
-  // --------------------------------------------------------------------------
-  // Tarea para lanzar una corrida en modo continuo (sin stepping)
-  //   mode_simd = 0 => secuencial
-  //   mode_simd = 1 => SIMD
-  // --------------------------------------------------------------------------
   task automatic run_continuous(
     input bit mode_simd,
     input string tag,
@@ -212,16 +184,13 @@ module tb_dsa_bilinear_top_advanced;
     begin
       $display("\n=== %s: RUN CONTINUOUS (mode_simd=%0d) ===", tag, mode_simd);
 
-      // CTRL[2]=0 => step_mode off
-      // CTRL[1]=mode_simd
-      // CTRL[0]=start_pulse
       ctrl_word = 32'd0;
       ctrl_word[1] = mode_simd;
       ctrl_word[2] = 1'b0;
       ctrl_word[0] = 1'b1;   // start
       bus_write(ADDR_CTRL, ctrl_word);
 
-      // Esperar a que core_busy se ponga en 1 (opcional)
+      // Esperar a que core_busy se ponga en 1
       guard = 0;
       repeat (1000) begin
         read_status(m,b,d);
@@ -230,7 +199,7 @@ module tb_dsa_bilinear_top_advanced;
         guard++;
       end
 
-      // Ahora esperar hasta done=1
+      // done=1
       guard = 0;
       repeat (100000) begin
         read_status(m,b,d);
@@ -251,13 +220,7 @@ module tb_dsa_bilinear_top_advanced;
       $display("[%s] ciclos medidos = %0d", tag, cycles_out);
     end
   endtask
-
-  // --------------------------------------------------------------------------
-  // Tarea para correr en modo STEPPING
-  //   mode_simd = 0 => secuencial
-  //   mode_simd = 1 => SIMD
-  //   max_steps: límite para evitar loops infinitos
-  // --------------------------------------------------------------------------
+  
   task automatic run_stepping(
     input bit mode_simd,
     input string tag,
@@ -271,26 +234,22 @@ module tb_dsa_bilinear_top_advanced;
     begin
       $display("\n=== %s: RUN STEPPING (mode_simd=%0d) ===", tag, mode_simd);
 
-      // Configurar modo: CTRL[2]=1 => step_mode ON
       ctrl_word = 32'd0;
       ctrl_word[1] = mode_simd;
-      ctrl_word[2] = 1'b1;  // step_mode
-      ctrl_word[0] = 1'b1;  // start_pulse
+      ctrl_word[2] = 1'b1;  
+      ctrl_word[0] = 1'b1;  
       bus_write(ADDR_CTRL, ctrl_word);
 
-      // Bucle de stepping: enviamos pulses en CTRL[3]
       steps_used = 0;
       for (i = 0; i < max_steps; i++) begin
-        // Emite un pulso de step: CTRL[3]=1
         ctrl_word        = 32'd0;
         ctrl_word[1]     = mode_simd;
-        ctrl_word[2]     = 1'b1;   // seguimos en modo step
-        ctrl_word[3]     = 1'b1;   // step_pulse
+        ctrl_word[2]     = 1'b1;   
+        ctrl_word[3]     = 1'b1;   
         bus_write(ADDR_CTRL, ctrl_word);
 
         steps_used++;
 
-        // Leer STATUS para ver si ya terminamos
         read_status(m,b,d);
         if (d) begin
           $display("[%s] DONE detectado en step %0d (busy=%0b)", tag, steps_used, b);
@@ -308,32 +267,21 @@ module tb_dsa_bilinear_top_advanced;
     end
   endtask
 
-  // --------------------------------------------------------------------------
-  // SECUENCIA PRINCIPAL DE TESTS
-  // --------------------------------------------------------------------------
   initial begin
     int unsigned cyc_seq, cyc_simd;
     int unsigned steps_seq, cyc_seq_step;
     int unsigned steps_simd, cyc_simd_step;
 
-    // Esperar reset
+
     @(posedge rst_n);
     @(posedge clk);
 
-    // ===================== TEST 1: patrón simple, continuo ===================
     $display("========== TEST 1: Patron 1, continuous mode ==========");
     init_image_pattern1();
 
-    // Correr secuencial continuo
     run_continuous(1'b0, "T1_SEQ_CONT", cyc_seq);
-
-    // Snapshot de salida secuencial
     snapshot_seq_to_golden();
-
-    // Correr SIMD continuo
     run_continuous(1'b1, "T1_SIMD_CONT", cyc_simd);
-
-    // Comparar mem_out SIMD vs golden_seq
     compare_simd_vs_golden("T1_COMPARE");
 
     if (cyc_simd >= cyc_seq) begin
@@ -345,19 +293,14 @@ module tb_dsa_bilinear_top_advanced;
       $display("[T1_SPEEDUP] speedup aproximado = %0f", speedup);
     end
 
-    // ===================== TEST 2: patrón random, stepping ===================
     $display("\n========== TEST 2: Patron 2, stepping ==========");
     init_image_pattern2();
-
-    // SEQ en stepping
     run_stepping(1'b0, "T2_SEQ_STEP", 100000, steps_seq, cyc_seq_step);
     snapshot_seq_to_golden();
 
-    // SIMD en stepping
     run_stepping(1'b1, "T2_SIMD_STEP", 100000, steps_simd, cyc_simd_step);
     compare_simd_vs_golden("T2_COMPARE");
 
-    // Verificar que el contador de ciclos sea consistente:
     if (cyc_seq_step == 0 || cyc_seq_step > steps_seq) begin
       $display("[T2_SEQ_STEP] WARNING: contador de ciclos raro (cycles=%0d, steps=%0d)",
                cyc_seq_step, steps_seq);
@@ -367,23 +310,22 @@ module tb_dsa_bilinear_top_advanced;
                cyc_simd_step, steps_simd);
     end
 
-    // ===================== TEST 3: corridas back-to-back =====================
     $display("\n========== TEST 3: Back-to-back runs ==========");
     init_image_pattern1();
 
-    // corrida 1: seq continuo
+    // seq continuo
     run_continuous(1'b0, "T3_RUN1_SEQ", cyc_seq);
     snapshot_seq_to_golden();
 
-    // corrida 2: simd continuo con misma imagen
+    // simd continuo con misma imagen
     run_continuous(1'b1, "T3_RUN2_SIMD", cyc_simd);
     compare_simd_vs_golden("T3_RUN2_COMPARE");
 
-    // corrida 3: seq stepping con imagen random
+    // seq stepping con imagen random
     init_image_pattern2();
     run_stepping(1'b0, "T3_RUN3_SEQ_STEP", 100000, steps_seq, cyc_seq_step);
 
-    // corrida 4: simd stepping
+    // simd stepping
     run_stepping(1'b1, "T3_RUN4_SIMD_STEP", 100000, steps_simd, cyc_simd_step);
 
     $display("\n========== TODOS LOS TESTS TERMINADOS ==========");

@@ -1,5 +1,5 @@
 Flow report for p2-arqui2
-Thu Nov 27 23:10:26 2025
+Thu Nov 27 23:30:01 2025
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -40,7 +40,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +---------------------------------+---------------------------------------------+
-; Flow Status                     ; Successful - Thu Nov 27 23:10:26 2025       ;
+; Flow Status                     ; Successful - Thu Nov 27 23:30:01 2025       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; p2-arqui2                                   ;
 ; Top-level Entity Name           ; fpga_bilinear_de1soc                        ;
@@ -67,7 +67,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/27/2025 23:09:14 ;
+; Start date & time ; 11/27/2025 23:28:46 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; p2-arqui2           ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+---------------+----------------------+----------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name          ; Section Id     ;
 +-------------------------------------+----------------------------------------+---------------+----------------------+----------------+
-; COMPILER_SIGNATURE_ID               ; 159000943385228.176430655406964        ; --            ; --                   ; --             ;
+; COMPILER_SIGNATURE_ID               ; 159000943385228.176430772615948        ; --            ; --                   ; --             ;
 ; EDA_OUTPUT_DATA_FORMAT              ; Verilog Hdl                            ; --            ; --                   ; eda_simulation ;
 ; EDA_SIMULATION_TOOL                 ; ModelSim-Altera (Verilog)              ; <None>        ; --                   ; --             ;
 ; EDA_TIME_SCALE                      ; 1 ps                                   ; --            ; --                   ; eda_simulation ;
@@ -99,12 +99,12 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:14     ; 1.0                     ; 4847 MB             ; 00:00:27                           ;
-; Fitter               ; 00:00:38     ; 1.1                     ; 6584 MB             ; 00:01:20                           ;
+; Analysis & Synthesis ; 00:00:14     ; 1.0                     ; 4844 MB             ; 00:00:27                           ;
+; Fitter               ; 00:00:40     ; 1.1                     ; 6625 MB             ; 00:01:23                           ;
 ; Assembler            ; 00:00:07     ; 1.0                     ; 4835 MB             ; 00:00:07                           ;
-; Timing Analyzer      ; 00:00:06     ; 1.4                     ; 5147 MB             ; 00:00:08                           ;
-; EDA Netlist Writer   ; 00:00:02     ; 1.0                     ; 4762 MB             ; 00:00:02                           ;
-; Total                ; 00:01:07     ; --                      ; --                  ; 00:02:04                           ;
+; Timing Analyzer      ; 00:00:07     ; 1.4                     ; 5151 MB             ; 00:00:09                           ;
+; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4762 MB             ; 00:00:02                           ;
+; Total                ; 00:01:09     ; --                      ; --                  ; 00:02:08                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
