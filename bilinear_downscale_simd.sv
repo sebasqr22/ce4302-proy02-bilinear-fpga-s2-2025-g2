@@ -12,6 +12,7 @@ module bilinear_downscale_simd
 )(
   input  logic clk,
   input  logic rst_n,
+  input  logic ce,     
   input  logic start,
   output logic busy,
   output logic done
@@ -83,26 +84,25 @@ module bilinear_downscale_simd
 
   state_t state, next_state;
 
-  // FSM secuencial
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      state    <= S_IDLE;
-      xo_base  <= 0;
-      yo       <= 0;
-      done     <= 1'b0;
-      busy     <= 1'b0;
-    end else begin
-      state <= next_state;
+	  if (!rst_n) begin
+		 state    <= S_IDLE;
+		 xo_base  <= 0;
+		 yo       <= 0;
+		 done     <= 1'b0;
+		 busy     <= 1'b0;
+	  end else if (ce) begin
+		 state <= next_state;
 
-      case (state)
-        S_IDLE: begin
-          done <= 1'b0;
-          busy <= 1'b0;
-          if (start) begin
-            xo_base <= 0;
-            yo      <= 0;
-          end
-        end
+		 case (state)
+			S_IDLE: begin
+			  done <= 1'b0;
+			  busy <= 1'b0;
+			  if (start) begin
+				 xo_base <= 0;
+				 yo      <= 0;
+			  end
+			end
 
         S_INIT: begin
           busy <= 1'b1;
@@ -166,14 +166,15 @@ module bilinear_downscale_simd
         end
 
         S_DONE: begin
-          done <= 1'b1;
-          busy <= 1'b0;
-        end
+			  done <= 1'b1;
+			  busy <= 1'b0;
+			end
 
-        default: ;
-      endcase
-    end
-  end
+			default: ;
+		 endcase
+	  end
+	  // ce=0 => se congelan todos los registros del módulo
+	end
 
   always_comb begin
     next_state = state;

@@ -45,12 +45,13 @@ module tb_simd_vs_seq;
     .SCALE_NUM (SCALE_NUM),
     .SCALE_DEN (SCALE_DEN)
   ) dut_seq (
-    .clk  (clk),
-    .rst_n(rst_n),
-    .start(start_seq),
-    .busy (busy_seq),
-    .done (done_seq)
-  );
+	  .clk  (clk),
+	  .rst_n(rst_n),
+	  .ce   (1'b1),
+	  .start(start_seq),
+	  .busy (busy_seq),
+	  .done (done_seq)
+	);
 
   // DUT SIMD
   bilinear_downscale_simd #(
@@ -60,12 +61,13 @@ module tb_simd_vs_seq;
     .SCALE_DEN (SCALE_DEN),
     .LANES     (LANES)
   ) dut_simd (
-    .clk  (clk),
-    .rst_n(rst_n),
-    .start(start_simd),
-    .busy (busy_simd),
-    .done (done_simd)
-  );
+	  .clk  (clk),
+	  .rst_n(rst_n),
+	  .ce   (1'b1),
+	  .start(start_simd),
+	  .busy (busy_simd),
+	  .done (done_simd)
+	);
 
   // Clock 10 ns
   initial clk = 0;

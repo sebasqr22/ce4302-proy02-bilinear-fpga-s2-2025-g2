@@ -1,2 +1,2 @@
-Warning (10268): Verilog HDL information at bilinear_downscale_seq.sv(76): always construct contains both blocking and non-blocking assignments File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 76
+Warning (10268): Verilog HDL information at bilinear_downscale_seq.sv(77): always construct contains both blocking and non-blocking assignments File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 77
 Warning (10268): Verilog HDL information at bilinear_downscale_simd.sv(87): always construct contains both blocking and non-blocking assignments File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 87

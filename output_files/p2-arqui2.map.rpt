@@ -1,5 +1,5 @@
 Analysis & Synthesis report for p2-arqui2
-Sat Nov 22 11:40:38 2025
+Thu Nov 27 23:09:28 2025
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -13,19 +13,34 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. State Machine - |bilinear_downscale_simd|state
-  9. Registers Removed During Synthesis
- 10. General Register Statistics
- 11. Multiplexer Restructuring Statistics (Restructuring Performed)
- 12. Parameter Settings for User Entity Instance: Top-level Entity: |bilinear_downscale_simd
- 13. Port Connectivity Checks: "bilinear_core:G_LANES[3].u_core"
- 14. Port Connectivity Checks: "bilinear_core:G_LANES[2].u_core"
- 15. Port Connectivity Checks: "bilinear_core:G_LANES[1].u_core"
- 16. Port Connectivity Checks: "bilinear_core:G_LANES[0].u_core"
- 17. Post-Synthesis Netlist Statistics for Top Partition
- 18. Elapsed Time Per Partition
- 19. Analysis & Synthesis Messages
- 20. Analysis & Synthesis Suppressed Messages
+  8. State Machine - |fpga_bilinear_de1soc|rd_state
+  9. State Machine - |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|state
+ 10. State Machine - |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|state
+ 11. Registers Removed During Synthesis
+ 12. Removed Registers Triggering Further Register Optimizations
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 16. Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top
+ 17. Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq
+ 18. Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd
+ 19. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 20. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 21. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1
+ 22. Parameter Settings for Inferred Entity Instance: lpm_divide:Div1
+ 23. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2
+ 24. Parameter Settings for Inferred Entity Instance: lpm_divide:Div2
+ 25. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod3
+ 26. Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[3].u_core"
+ 27. Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[2].u_core"
+ 28. Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[1].u_core"
+ 29. Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[0].u_core"
+ 30. Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|bilinear_core:u_core"
+ 31. Port Connectivity Checks: "dsa_bilinear_top:u_top"
+ 32. Post-Synthesis Netlist Statistics for Top Partition
+ 33. Elapsed Time Per Partition
+ 34. Analysis & Synthesis Messages
+ 35. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -51,14 +66,14 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                  ;
 +---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sat Nov 22 11:40:38 2025       ;
+; Analysis & Synthesis Status     ; Successful - Thu Nov 27 23:09:28 2025       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; p2-arqui2                                   ;
-; Top-level Entity Name           ; bilinear_downscale_simd                     ;
+; Top-level Entity Name           ; fpga_bilinear_de1soc                        ;
 ; Family                          ; Cyclone V                                   ;
 ; Logic utilization (in ALMs)     ; N/A                                         ;
-; Total registers                 ; 72                                          ;
-; Total pins                      ; 5                                           ;
+; Total registers                 ; 241                                         ;
+; Total pins                      ; 67                                          ;
 ; Total virtual pins              ; 0                                           ;
 ; Total block memory bits         ; 0                                           ;
 ; Total DSP Blocks                ; 0                                           ;
@@ -71,91 +86,91 @@ refer to the applicable agreement for further details.
 +---------------------------------+---------------------------------------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Settings                                                                                                  ;
-+---------------------------------------------------------------------------------+-------------------------+--------------------+
-; Option                                                                          ; Setting                 ; Default Value      ;
-+---------------------------------------------------------------------------------+-------------------------+--------------------+
-; Device                                                                          ; 5CSEMA5F31C6            ;                    ;
-; Top-level entity name                                                           ; bilinear_downscale_simd ; p2-arqui2          ;
-; Family name                                                                     ; Cyclone V               ; Cyclone V          ;
-; Use smart compilation                                                           ; Off                     ; Off                ;
-; Enable parallel Assembler and Timing Analyzer during compilation                ; On                      ; On                 ;
-; Enable compact report table                                                     ; Off                     ; Off                ;
-; Restructure Multiplexers                                                        ; Auto                    ; Auto               ;
-; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                     ; Off                ;
-; Create Debugging Nodes for IP Cores                                             ; Off                     ; Off                ;
-; Preserve fewer node names                                                       ; On                      ; On                 ;
-; Intel FPGA IP Evaluation Mode                                                   ; Enable                  ; Enable             ;
-; Verilog Version                                                                 ; Verilog_2001            ; Verilog_2001       ;
-; VHDL Version                                                                    ; VHDL_1993               ; VHDL_1993          ;
-; State Machine Processing                                                        ; Auto                    ; Auto               ;
-; Safe State Machine                                                              ; Off                     ; Off                ;
-; Extract Verilog State Machines                                                  ; On                      ; On                 ;
-; Extract VHDL State Machines                                                     ; On                      ; On                 ;
-; Ignore Verilog initial constructs                                               ; Off                     ; Off                ;
-; Iteration limit for constant Verilog loops                                      ; 5000                    ; 5000               ;
-; Iteration limit for non-constant Verilog loops                                  ; 250                     ; 250                ;
-; Add Pass-Through Logic to Inferred RAMs                                         ; On                      ; On                 ;
-; Infer RAMs from Raw Logic                                                       ; On                      ; On                 ;
-; Parallel Synthesis                                                              ; On                      ; On                 ;
-; DSP Block Balancing                                                             ; Auto                    ; Auto               ;
-; NOT Gate Push-Back                                                              ; On                      ; On                 ;
-; Power-Up Don't Care                                                             ; On                      ; On                 ;
-; Remove Redundant Logic Cells                                                    ; Off                     ; Off                ;
-; Remove Duplicate Registers                                                      ; On                      ; On                 ;
-; Ignore CARRY Buffers                                                            ; Off                     ; Off                ;
-; Ignore CASCADE Buffers                                                          ; Off                     ; Off                ;
-; Ignore GLOBAL Buffers                                                           ; Off                     ; Off                ;
-; Ignore ROW GLOBAL Buffers                                                       ; Off                     ; Off                ;
-; Ignore LCELL Buffers                                                            ; Off                     ; Off                ;
-; Ignore SOFT Buffers                                                             ; On                      ; On                 ;
-; Limit AHDL Integers to 32 Bits                                                  ; Off                     ; Off                ;
-; Optimization Technique                                                          ; Balanced                ; Balanced           ;
-; Carry Chain Length                                                              ; 70                      ; 70                 ;
-; Auto Carry Chains                                                               ; On                      ; On                 ;
-; Auto Open-Drain Pins                                                            ; On                      ; On                 ;
-; Perform WYSIWYG Primitive Resynthesis                                           ; Off                     ; Off                ;
-; Auto ROM Replacement                                                            ; On                      ; On                 ;
-; Auto RAM Replacement                                                            ; On                      ; On                 ;
-; Auto DSP Block Replacement                                                      ; On                      ; On                 ;
-; Auto Shift Register Replacement                                                 ; Auto                    ; Auto               ;
-; Allow Shift Register Merging across Hierarchies                                 ; Auto                    ; Auto               ;
-; Auto Clock Enable Replacement                                                   ; On                      ; On                 ;
-; Strict RAM Replacement                                                          ; Off                     ; Off                ;
-; Allow Synchronous Control Signals                                               ; On                      ; On                 ;
-; Force Use of Synchronous Clear Signals                                          ; Off                     ; Off                ;
-; Auto Resource Sharing                                                           ; Off                     ; Off                ;
-; Allow Any RAM Size For Recognition                                              ; Off                     ; Off                ;
-; Allow Any ROM Size For Recognition                                              ; Off                     ; Off                ;
-; Allow Any Shift Register Size For Recognition                                   ; Off                     ; Off                ;
-; Use LogicLock Constraints during Resource Balancing                             ; On                      ; On                 ;
-; Ignore translate_off and synthesis_off directives                               ; Off                     ; Off                ;
-; Timing-Driven Synthesis                                                         ; On                      ; On                 ;
-; Report Parameter Settings                                                       ; On                      ; On                 ;
-; Report Source Assignments                                                       ; On                      ; On                 ;
-; Report Connectivity Checks                                                      ; On                      ; On                 ;
-; Ignore Maximum Fan-Out Assignments                                              ; Off                     ; Off                ;
-; Synchronization Register Chain Length                                           ; 3                       ; 3                  ;
-; Power Optimization During Synthesis                                             ; Normal compilation      ; Normal compilation ;
-; HDL message level                                                               ; Level2                  ; Level2             ;
-; Suppress Register Optimization Related Messages                                 ; Off                     ; Off                ;
-; Number of Removed Registers Reported in Synthesis Report                        ; 5000                    ; 5000               ;
-; Number of Swept Nodes Reported in Synthesis Report                              ; 5000                    ; 5000               ;
-; Number of Inverted Registers Reported in Synthesis Report                       ; 100                     ; 100                ;
-; Clock MUX Protection                                                            ; On                      ; On                 ;
-; Auto Gated Clock Conversion                                                     ; Off                     ; Off                ;
-; Block Design Naming                                                             ; Auto                    ; Auto               ;
-; SDC constraint protection                                                       ; Off                     ; Off                ;
-; Synthesis Effort                                                                ; Auto                    ; Auto               ;
-; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                      ; On                 ;
-; Pre-Mapping Resynthesis Optimization                                            ; Off                     ; Off                ;
-; Analysis & Synthesis Message Level                                              ; Medium                  ; Medium             ;
-; Disable Register Merging Across Hierarchies                                     ; Auto                    ; Auto               ;
-; Resource Aware Inference For Block RAM                                          ; On                      ; On                 ;
-; Automatic Parallel Synthesis                                                    ; On                      ; On                 ;
-; Partial Reconfiguration Bitstream ID                                            ; Off                     ; Off                ;
-+---------------------------------------------------------------------------------+-------------------------+--------------------+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                               ;
++---------------------------------------------------------------------------------+----------------------+--------------------+
+; Option                                                                          ; Setting              ; Default Value      ;
++---------------------------------------------------------------------------------+----------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6         ;                    ;
+; Top-level entity name                                                           ; fpga_bilinear_de1soc ; p2-arqui2          ;
+; Family name                                                                     ; Cyclone V            ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                  ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                   ; On                 ;
+; Enable compact report table                                                     ; Off                  ; Off                ;
+; Restructure Multiplexers                                                        ; Auto                 ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                  ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                  ; Off                ;
+; Preserve fewer node names                                                       ; On                   ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable               ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001         ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993            ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto                 ; Auto               ;
+; Safe State Machine                                                              ; Off                  ; Off                ;
+; Extract Verilog State Machines                                                  ; On                   ; On                 ;
+; Extract VHDL State Machines                                                     ; On                   ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                  ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000                 ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                  ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                   ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                   ; On                 ;
+; Parallel Synthesis                                                              ; On                   ; On                 ;
+; DSP Block Balancing                                                             ; Auto                 ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                   ; On                 ;
+; Power-Up Don't Care                                                             ; On                   ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                  ; Off                ;
+; Remove Duplicate Registers                                                      ; On                   ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                  ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                  ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                  ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                  ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                  ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                   ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                  ; Off                ;
+; Optimization Technique                                                          ; Balanced             ; Balanced           ;
+; Carry Chain Length                                                              ; 70                   ; 70                 ;
+; Auto Carry Chains                                                               ; On                   ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                   ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                  ; Off                ;
+; Auto ROM Replacement                                                            ; On                   ; On                 ;
+; Auto RAM Replacement                                                            ; On                   ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                   ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto                 ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto                 ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                   ; On                 ;
+; Strict RAM Replacement                                                          ; Off                  ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                   ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                  ; Off                ;
+; Auto Resource Sharing                                                           ; Off                  ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                  ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                  ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                  ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                   ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                  ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                   ; On                 ;
+; Report Parameter Settings                                                       ; On                   ; On                 ;
+; Report Source Assignments                                                       ; On                   ; On                 ;
+; Report Connectivity Checks                                                      ; On                   ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                  ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                    ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation   ; Normal compilation ;
+; HDL message level                                                               ; Level2               ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                  ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000                 ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000                 ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                  ; 100                ;
+; Clock MUX Protection                                                            ; On                   ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                  ; Off                ;
+; Block Design Naming                                                             ; Auto                 ; Auto               ;
+; SDC constraint protection                                                       ; Off                  ; Off                ;
+; Synthesis Effort                                                                ; Auto                 ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                   ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                  ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium               ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto                 ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                   ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                   ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                  ; Off                ;
++---------------------------------------------------------------------------------+----------------------+--------------------+
 
 
 +------------------------------------------+
@@ -171,7 +186,9 @@ refer to the applicable agreement for further details.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processors 2-4         ;   0.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -182,50 +199,108 @@ refer to the applicable agreement for further details.
 +----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
 ; fixed_pkg.sv                     ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fixed_pkg.sv               ;         ;
 ; bilinear_core.sv                 ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_core.sv           ;         ;
+; bilinear_downscale_seq.sv        ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv  ;         ;
 ; bilinear_downscale_simd.sv       ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv ;         ;
+; dsa_bilinear_top.sv              ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/dsa_bilinear_top.sv        ;         ;
+; fpga_bilinear_de1soc.sv          ; yes             ; User SystemVerilog HDL File  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv    ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_divide.tdf                              ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/abs_divider.inc                             ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/sign_div_unsign.inc                         ;         ;
+; aglobal181.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc                              ;         ;
+; db/lpm_divide_hho.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_divide_hho.tdf      ;         ;
+; db/abs_divider_nbg.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/abs_divider_nbg.tdf     ;         ;
+; db/alt_u_div_uve.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/alt_u_div_uve.tdf       ;         ;
+; db/lpm_abs_kn9.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_abs_kn9.tdf         ;         ;
+; db/lpm_abs_7p9.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_abs_7p9.tdf         ;         ;
+; db/lpm_divide_epo.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_divide_epo.tdf      ;         ;
 +----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------+---------+
 
 
-+---------------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary             ;
-+---------------------------------------------+-----------+
-; Resource                                    ; Usage     ;
-+---------------------------------------------+-----------+
-; Estimate of Logic utilization (ALMs needed) ; 58        ;
-;                                             ;           ;
-; Combinational ALUT usage for logic          ; 95        ;
-;     -- 7 input functions                    ; 0         ;
-;     -- 6 input functions                    ; 20        ;
-;     -- 5 input functions                    ; 6         ;
-;     -- 4 input functions                    ; 2         ;
-;     -- <=3 input functions                  ; 67        ;
-;                                             ;           ;
-; Dedicated logic registers                   ; 72        ;
-;                                             ;           ;
-; I/O pins                                    ; 5         ;
-;                                             ;           ;
-; Total DSP Blocks                            ; 0         ;
-;                                             ;           ;
-; Maximum fan-out node                        ; clk~input ;
-; Maximum fan-out                             ; 72        ;
-; Total fan-out                               ; 640       ;
-; Average fan-out                             ; 3.62      ;
-+---------------------------------------------+-----------+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimate of Logic utilization (ALMs needed) ; 702            ;
+;                                             ;                ;
+; Combinational ALUT usage for logic          ; 1358           ;
+;     -- 7 input functions                    ; 1              ;
+;     -- 6 input functions                    ; 40             ;
+;     -- 5 input functions                    ; 32             ;
+;     -- 4 input functions                    ; 259            ;
+;     -- <=3 input functions                  ; 1026           ;
+;                                             ;                ;
+; Dedicated logic registers                   ; 241            ;
+;                                             ;                ;
+; I/O pins                                    ; 67             ;
+;                                             ;                ;
+; Total DSP Blocks                            ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 241            ;
+; Total fan-out                               ; 5251           ;
+; Average fan-out                             ; 3.03           ;
++---------------------------------------------+----------------+
 
 
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                     ;
-+----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------+-------------------------+--------------+
-; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name      ; Entity Name             ; Library Name ;
-+----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------+-------------------------+--------------+
-; |bilinear_downscale_simd   ; 95 (95)             ; 72 (72)                   ; 0                 ; 0          ; 5    ; 0            ; |bilinear_downscale_simd ; bilinear_downscale_simd ; work         ;
-+----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------+-------------------------+--------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                          ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; Compilation Hierarchy Node             ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                               ; Entity Name             ; Library Name ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
+; |fpga_bilinear_de1soc                  ; 1358 (86)           ; 241 (57)                  ; 0                 ; 0          ; 67   ; 0            ; |fpga_bilinear_de1soc                                                                                             ; fpga_bilinear_de1soc    ; work         ;
+;    |dsa_bilinear_top:u_top|            ; 224 (38)            ; 184 (38)                  ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top                                                                      ; dsa_bilinear_top        ; work         ;
+;       |bilinear_downscale_seq:u_seq|   ; 89 (89)             ; 74 (74)                   ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq                                         ; bilinear_downscale_seq  ; work         ;
+;       |bilinear_downscale_simd:u_simd| ; 97 (97)             ; 72 (72)                   ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd                                       ; bilinear_downscale_simd ; work         ;
+;    |lpm_divide:Div0|                   ; 164 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div0                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_epo:auto_generated|  ; 164 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div0|lpm_divide_epo:auto_generated                                               ; lpm_divide_epo          ; work         ;
+;          |abs_divider_nbg:divider|     ; 164 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div0|lpm_divide_epo:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 164 (164)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div0|lpm_divide_epo:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Div1|                   ; 152 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div1                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_epo:auto_generated|  ; 152 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div1|lpm_divide_epo:auto_generated                                               ; lpm_divide_epo          ; work         ;
+;          |abs_divider_nbg:divider|     ; 152 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div1|lpm_divide_epo:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 152 (152)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div1|lpm_divide_epo:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Div2|                   ; 138 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div2                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_epo:auto_generated|  ; 138 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div2|lpm_divide_epo:auto_generated                                               ; lpm_divide_epo          ; work         ;
+;          |abs_divider_nbg:divider|     ; 138 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div2|lpm_divide_epo:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 138 (138)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Div2|lpm_divide_epo:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Mod0|                   ; 168 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod0                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_hho:auto_generated|  ; 168 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod0|lpm_divide_hho:auto_generated                                               ; lpm_divide_hho          ; work         ;
+;          |abs_divider_nbg:divider|     ; 168 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod0|lpm_divide_hho:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 168 (168)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod0|lpm_divide_hho:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Mod1|                   ; 156 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod1                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_hho:auto_generated|  ; 156 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod1|lpm_divide_hho:auto_generated                                               ; lpm_divide_hho          ; work         ;
+;          |abs_divider_nbg:divider|     ; 156 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod1|lpm_divide_hho:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 156 (156)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod1|lpm_divide_hho:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Mod2|                   ; 142 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod2                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_hho:auto_generated|  ; 142 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod2|lpm_divide_hho:auto_generated                                               ; lpm_divide_hho          ; work         ;
+;          |abs_divider_nbg:divider|     ; 142 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod2|lpm_divide_hho:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 142 (142)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod2|lpm_divide_hho:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
+;    |lpm_divide:Mod3|                   ; 128 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod3                                                                             ; lpm_divide              ; work         ;
+;       |lpm_divide_hho:auto_generated|  ; 128 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod3|lpm_divide_hho:auto_generated                                               ; lpm_divide_hho          ; work         ;
+;          |abs_divider_nbg:divider|     ; 128 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod3|lpm_divide_hho:auto_generated|abs_divider_nbg:divider                       ; abs_divider_nbg         ; work         ;
+;             |alt_u_div_uve:divider|    ; 128 (128)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fpga_bilinear_de1soc|lpm_divide:Mod3|lpm_divide_hho:auto_generated|abs_divider_nbg:divider|alt_u_div_uve:divider ; alt_u_div_uve           ; work         ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
 Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |fpga_bilinear_de1soc|rd_state                                                                                                               ;
++----------------------------+-------------------------+------------------------+----------------------------+---------------------------+---------------------+
+; Name                       ; rd_state.ST_RD_CYC_WAIT ; rd_state.ST_RD_CYC_REQ ; rd_state.ST_RD_STATUS_WAIT ; rd_state.ST_RD_STATUS_REQ ; rd_state.ST_WR_CTRL ;
++----------------------------+-------------------------+------------------------+----------------------------+---------------------------+---------------------+
+; rd_state.ST_RD_STATUS_REQ  ; 0                       ; 0                      ; 0                          ; 0                         ; 0                   ;
+; rd_state.ST_RD_STATUS_WAIT ; 0                       ; 0                      ; 1                          ; 1                         ; 0                   ;
+; rd_state.ST_RD_CYC_REQ     ; 0                       ; 1                      ; 0                          ; 1                         ; 0                   ;
+; rd_state.ST_RD_CYC_WAIT    ; 1                       ; 0                      ; 0                          ; 1                         ; 0                   ;
+; rd_state.ST_WR_CTRL        ; 0                       ; 0                      ; 0                          ; 1                         ; 1                   ;
++----------------------------+-------------------------+------------------------+----------------------------+---------------------------+---------------------+
+
+
+Encoding Type:  One-Hot
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |bilinear_downscale_simd|state                                                                                                                ;
+; State Machine - |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|state                                                             ;
 +----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
 ; Name                 ; state.S_DONE ; state.S_NEXT ; state.S_WRITE ; state.S_INTERP ; state.S_FETCH_PIXELS ; state.S_CALC_COORD ; state.S_INIT ; state.S_IDLE ;
 +----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
@@ -240,18 +315,66 @@ Encoding Type:  One-Hot
 +----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
 
 
-+----------------------------------------------------------------+
-; Registers Removed During Synthesis                             ;
-+---------------------------------------+------------------------+
-; Register name                         ; Reason for Removal     ;
-+---------------------------------------+------------------------+
-; xo_base[1]                            ; Merged with xo_base[0] ;
-; xo_base[0]                            ; Lost fanout            ;
-; state~4                               ; Lost fanout            ;
-; state~5                               ; Lost fanout            ;
-; state~6                               ; Lost fanout            ;
-; Total Number of Removed Registers = 5 ;                        ;
-+---------------------------------------+------------------------+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|state                                                               ;
++----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
+; Name                 ; state.S_DONE ; state.S_NEXT ; state.S_WRITE ; state.S_INTERP ; state.S_FETCH_PIXELS ; state.S_CALC_COORD ; state.S_INIT ; state.S_IDLE ;
++----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
+; state.S_IDLE         ; 0            ; 0            ; 0             ; 0              ; 0                    ; 0                  ; 0            ; 0            ;
+; state.S_INIT         ; 0            ; 0            ; 0             ; 0              ; 0                    ; 0                  ; 1            ; 1            ;
+; state.S_CALC_COORD   ; 0            ; 0            ; 0             ; 0              ; 0                    ; 1                  ; 0            ; 1            ;
+; state.S_FETCH_PIXELS ; 0            ; 0            ; 0             ; 0              ; 1                    ; 0                  ; 0            ; 1            ;
+; state.S_INTERP       ; 0            ; 0            ; 0             ; 1              ; 0                    ; 0                  ; 0            ; 1            ;
+; state.S_WRITE        ; 0            ; 0            ; 1             ; 0              ; 0                    ; 0                  ; 0            ; 1            ;
+; state.S_NEXT         ; 0            ; 1            ; 0             ; 0              ; 0                    ; 0                  ; 0            ; 1            ;
+; state.S_DONE         ; 1            ; 0            ; 0             ; 0              ; 0                    ; 0                  ; 0            ; 1            ;
++----------------------+--------------+--------------+---------------+----------------+----------------------+--------------------+--------------+--------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                              ;
++------------------------------------------------------------------+------------------------------------------------------------------------------+
+; Register name                                                    ; Reason for Removal                                                           ;
++------------------------------------------------------------------+------------------------------------------------------------------------------+
+; dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|xo_base[1] ; Merged with dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|xo_base[0] ;
+; bus_addr[1,4..7]                                                 ; Merged with bus_addr[0]                                                      ;
+; bus_addr[0]                                                      ; Stuck at GND due to stuck port data_in                                       ;
+; dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|xo_base[0] ; Lost fanout                                                                  ;
+; rd_state~9                                                       ; Lost fanout                                                                  ;
+; rd_state~10                                                      ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|state~4    ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|state~5    ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|state~6    ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|state~4      ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|state~5      ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|state~6      ; Lost fanout                                                                  ;
+; dsa_bilinear_top:u_top|cycles_counter[16..31]                    ; Lost fanout                                                                  ;
+; Total Number of Removed Registers = 32                           ;                                                                              ;
++------------------------------------------------------------------+------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                 ;
++-------------------------------------------+--------------------+--------------------------------------------+
+; Register name                             ; Reason for Removal ; Registers Removed due to This Register     ;
++-------------------------------------------+--------------------+--------------------------------------------+
+; dsa_bilinear_top:u_top|cycles_counter[31] ; Lost Fanouts       ; dsa_bilinear_top:u_top|cycles_counter[30], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[29], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[28], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[27], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[26], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[25], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[24], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[23], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[22], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[21], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[20], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[19], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[18], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[17], ;
+;                                           ;                    ; dsa_bilinear_top:u_top|cycles_counter[16]  ;
++-------------------------------------------+--------------------+--------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -259,42 +382,287 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 72    ;
-; Number of registers using Synchronous Clear  ; 62    ;
+; Total registers                              ; 241   ;
+; Number of registers using Synchronous Clear  ; 183   ;
 ; Number of registers using Synchronous Load   ; 0     ;
-; Number of registers using Asynchronous Clear ; 72    ;
+; Number of registers using Asynchronous Clear ; 241   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 62    ;
+; Number of registers using Clock Enable       ; 225   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                     ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output           ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
-; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |bilinear_downscale_simd|yo[31]      ;
-; 5:1                ; 30 bits   ; 90 LEs        ; 0 LEs                ; 90 LEs                 ; Yes        ; |bilinear_downscale_simd|xo_base[20] ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; key_prev[0]                            ; 9       ;
+; key_prev[1]                            ; 4       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
 
 
-+-----------------------------------------------------------------------------------------+
-; Parameter Settings for User Entity Instance: Top-level Entity: |bilinear_downscale_simd ;
-+----------------+-------+----------------------------------------------------------------+
-; Parameter Name ; Value ; Type                                                           ;
-+----------------+-------+----------------------------------------------------------------+
-; IN_W           ; 16    ; Signed Integer                                                 ;
-; IN_H           ; 16    ; Signed Integer                                                 ;
-; SCALE_NUM      ; 1     ; Signed Integer                                                 ;
-; SCALE_DEN      ; 2     ; Signed Integer                                                 ;
-; LANES          ; 4     ; Signed Integer                                                 ;
-+----------------+-------+----------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------+
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |fpga_bilinear_de1soc|step_count[6]                                                    ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bus_rdata[7]                              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bus_rdata[1]                              ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 0 LEs                ; 64 LEs                 ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|cycles_counter[28]                        ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |fpga_bilinear_de1soc|ctrl_pending                                                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|xo[28]       ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|yo[12]     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|yo[5]        ;
+; 5:1                ; 30 bits   ; 90 LEs        ; 0 LEs                ; 90 LEs                 ; Yes        ; |fpga_bilinear_de1soc|dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|xo_base[7] ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |fpga_bilinear_de1soc|cycles_reg[12]                                                   ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |fpga_bilinear_de1soc|status_reg[2]                                                    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |fpga_bilinear_de1soc|v                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top ;
++----------------+-------+--------------------------------------------+
+; Parameter Name ; Value ; Type                                       ;
++----------------+-------+--------------------------------------------+
+; IN_W           ; 16    ; Signed Integer                             ;
+; IN_H           ; 16    ; Signed Integer                             ;
+; SCALE_NUM      ; 1     ; Signed Integer                             ;
+; SCALE_DEN      ; 2     ; Signed Integer                             ;
+; LANES          ; 4     ; Signed Integer                             ;
++----------------+-------+--------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++--------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq ;
++----------------+-------+-------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                    ;
++----------------+-------+-------------------------------------------------------------------------+
+; IN_W           ; 16    ; Signed Integer                                                          ;
+; IN_H           ; 16    ; Signed Integer                                                          ;
+; SCALE_NUM      ; 1     ; Signed Integer                                                          ;
+; SCALE_DEN      ; 2     ; Signed Integer                                                          ;
++----------------+-------+-------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd ;
++----------------+-------+---------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                      ;
++----------------+-------+---------------------------------------------------------------------------+
+; IN_W           ; 16    ; Signed Integer                                                            ;
+; IN_H           ; 16    ; Signed Integer                                                            ;
+; SCALE_NUM      ; 1     ; Signed Integer                                                            ;
+; SCALE_DEN      ; 2     ; Signed Integer                                                            ;
+; LANES          ; 4     ; Signed Integer                                                            ;
++----------------+-------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_hho ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_epo ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_hho ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div1 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_epo ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_hho ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div2 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_epo ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod3 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 17             ; Untyped                ;
+; LPM_WIDTHD             ; 5              ; Untyped                ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_hho ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[3].u_core" ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                               ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.   ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[2].u_core" ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                               ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.   ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[1].u_core" ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                               ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.   ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd|bilinear_core:G_LANES[0].u_core" ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; Port  ; Type   ; Severity ; Details                                                                               ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.   ;
++-------+--------+----------+---------------------------------------------------------------------------------------+
+
+
 +-----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "bilinear_core:G_LANES[3].u_core"                                                     ;
+; Port Connectivity Checks: "dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|bilinear_core:u_core"            ;
 +-------+--------+----------+-------------------------------------------------------------------------------------+
 ; Port  ; Type   ; Severity ; Details                                                                             ;
 +-------+--------+----------+-------------------------------------------------------------------------------------+
@@ -302,31 +670,13 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------+--------+----------+-------------------------------------------------------------------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "bilinear_core:G_LANES[2].u_core"                                                     ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; Port  ; Type   ; Severity ; Details                                                                             ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-
-
-+-----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "bilinear_core:G_LANES[1].u_core"                                                     ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; Port  ; Type   ; Severity ; Details                                                                             ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-
-
-+-----------------------------------------------------------------------------------------------------------------+
-; Port Connectivity Checks: "bilinear_core:G_LANES[0].u_core"                                                     ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; Port  ; Type   ; Severity ; Details                                                                             ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
-; p_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
-+-------+--------+----------+-------------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "dsa_bilinear_top:u_top"                                                                          ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port              ; Type   ; Severity ; Details                                                                             ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
+; bus_rdata[31..16] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------------+--------+----------+-------------------------------------------------------------------------------------+
 
 
 +-----------------------------------------------------+
@@ -334,22 +684,35 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 72                          ;
-;     CLR               ; 10                          ;
-;     ENA CLR SCLR      ; 62                          ;
-; arriav_lcell_comb     ; 95                          ;
-;     arith             ; 62                          ;
-;         1 data inputs ; 62                          ;
-;     normal            ; 33                          ;
-;         2 data inputs ; 2                           ;
-;         3 data inputs ; 3                           ;
-;         4 data inputs ; 2                           ;
-;         5 data inputs ; 6                           ;
-;         6 data inputs ; 20                          ;
-; boundary_port         ; 5                           ;
+; arriav_ff             ; 241                         ;
+;     CLR               ; 16                          ;
+;     ENA CLR           ; 42                          ;
+;     ENA CLR SCLR      ; 183                         ;
+; arriav_lcell_comb     ; 1364                        ;
+;     arith             ; 758                         ;
+;         0 data inputs ; 150                         ;
+;         1 data inputs ; 209                         ;
+;         2 data inputs ; 26                          ;
+;         3 data inputs ; 187                         ;
+;         4 data inputs ; 186                         ;
+;     extend            ; 1                           ;
+;         7 data inputs ; 1                           ;
+;     normal            ; 563                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 6                           ;
+;         2 data inputs ; 207                         ;
+;         3 data inputs ; 203                         ;
+;         4 data inputs ; 73                          ;
+;         5 data inputs ; 32                          ;
+;         6 data inputs ; 40                          ;
+;     shared            ; 42                          ;
+;         0 data inputs ; 28                          ;
+;         1 data inputs ; 10                          ;
+;         2 data inputs ; 4                           ;
+; boundary_port         ; 67                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 6.50                        ;
-; Average LUT depth     ; 4.27                        ;
+; Max LUT depth         ; 32.70                       ;
+; Average LUT depth     ; 20.92                       ;
 +-----------------------+-----------------------------+
 
 
@@ -358,7 +721,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:00     ;
+; Top            ; 00:00:03     ;
 +----------------+--------------+
 
 
@@ -368,7 +731,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Sat Nov 22 11:40:28 2025
+    Info: Processing started: Thu Nov 27 23:09:13 2025
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off p2-arqui2 -c p2-arqui2
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
@@ -384,27 +747,123 @@ Info (12021): Found 1 design units, including 1 entities, in source file bilinea
     Info (12023): Found entity 1: bilinear_downscale_simd File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file tb_simd_vs_seq.sv
     Info (12023): Found entity 1: tb_simd_vs_seq File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/tb_simd_vs_seq.sv Line: 4
-Info (12127): Elaborating entity "bilinear_downscale_simd" for the top level hierarchy
-Warning (10858): Verilog HDL warning at bilinear_downscale_simd.sv(25): object mem_in used but never assigned File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 25
-Warning (10036): Verilog HDL or VHDL warning at bilinear_downscale_simd.sv(26): object "mem_out" assigned a value but never read File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 26
-Warning (10030): Net "mem_in" at bilinear_downscale_simd.sv(25) has no driver or initial value, using a default initial value '0' File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file dsa_bilinear_top.sv
+    Info (12023): Found entity 1: dsa_bilinear_top File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/dsa_bilinear_top.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file tb_dsa_bilinear_top_advanced.sv
+    Info (12023): Found entity 1: tb_dsa_bilinear_top_advanced File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/tb_dsa_bilinear_top_advanced.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file fpga_bilinear_de1soc.sv
+    Info (12023): Found entity 1: fpga_bilinear_de1soc File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 4
+Info (12127): Elaborating entity "fpga_bilinear_de1soc" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at fpga_bilinear_de1soc.sv(299): truncated value with size 32 to match size of target (4) File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+Warning (10230): Verilog HDL assignment warning at fpga_bilinear_de1soc.sv(300): truncated value with size 32 to match size of target (4) File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+Warning (10230): Verilog HDL assignment warning at fpga_bilinear_de1soc.sv(301): truncated value with size 32 to match size of target (4) File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 301
+Warning (10230): Verilog HDL assignment warning at fpga_bilinear_de1soc.sv(302): truncated value with size 32 to match size of target (4) File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 302
+Info (12128): Elaborating entity "dsa_bilinear_top" for hierarchy "dsa_bilinear_top:u_top" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 73
+Info (12128): Elaborating entity "bilinear_downscale_seq" for hierarchy "dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/dsa_bilinear_top.sv Line: 181
+Warning (10858): Verilog HDL warning at bilinear_downscale_seq.sv(25): object mem_in used but never assigned File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 25
+Warning (10036): Verilog HDL or VHDL warning at bilinear_downscale_seq.sv(26): object "mem_out" assigned a value but never read File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 26
+Warning (10030): Net "mem_in" at bilinear_downscale_seq.sv(25) has no driver or initial value, using a default initial value '0' File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 25
 Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "mem_in" into its bus
 Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "mem_out" into its bus
-Info (12128): Elaborating entity "bilinear_core" for hierarchy "bilinear_core:G_LANES[0].u_core" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 68
+Info (12128): Elaborating entity "bilinear_core" for hierarchy "dsa_bilinear_top:u_top|bilinear_downscale_seq:u_seq|bilinear_core:u_core" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_seq.sv Line: 69
+Info (12128): Elaborating entity "bilinear_downscale_simd" for hierarchy "dsa_bilinear_top:u_top|bilinear_downscale_simd:u_simd" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/dsa_bilinear_top.sv Line: 196
+Warning (10858): Verilog HDL warning at bilinear_downscale_simd.sv(26): object mem_in used but never assigned File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 26
+Warning (10036): Verilog HDL or VHDL warning at bilinear_downscale_simd.sv(27): object "mem_out" assigned a value but never read File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 27
+Warning (10030): Net "mem_in" at bilinear_downscale_simd.sv(26) has no driver or initial value, using a default initial value '0' File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/bilinear_downscale_simd.sv Line: 26
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "mem_in" into its bus
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "mem_out" into its bus
+Info (278001): Inferred 7 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod1" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div1" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod2" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 301
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div2" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 301
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod3" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 302
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_hho.tdf
+    Info (12023): Found entity 1: lpm_divide_hho File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_divide_hho.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/abs_divider_nbg.tdf
+    Info (12023): Found entity 1: abs_divider_nbg File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/abs_divider_nbg.tdf Line: 28
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_uve.tdf
+    Info (12023): Found entity 1: alt_u_div_uve File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/alt_u_div_uve.tdf Line: 22
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_kn9.tdf
+    Info (12023): Found entity 1: lpm_abs_kn9 File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_abs_kn9.tdf Line: 22
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_7p9.tdf
+    Info (12023): Found entity 1: lpm_abs_7p9 File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_abs_7p9.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 299
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_epo.tdf
+    Info (12023): Found entity 1: lpm_divide_epo File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/db/lpm_divide_epo.tdf Line: 24
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod1" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+Info (12133): Instantiated megafunction "lpm_divide:Mod1" with the following parameter: File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div1" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+Info (12133): Instantiated megafunction "lpm_divide:Div1" with the following parameter: File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 300
+    Info (12134): Parameter "LPM_WIDTHN" = "17"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 10
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 10
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 10
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 10
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 10
+    Warning (13410): Pin "HEX4[0]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[1]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[2]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[3]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[4]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[5]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX4[6]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 16
+    Warning (13410): Pin "HEX5[0]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[1]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[2]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[3]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[4]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[5]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
+    Warning (13410): Pin "HEX5[6]" is stuck at VCC File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 18
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 4 registers lost all their fanouts during netlist optimizations.
+Info (17049): 25 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/output_files/p2-arqui2.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 133 device resources after synthesis - the final resource count might be different
-    Info (21058): Implemented 3 input pins
-    Info (21059): Implemented 2 output pins
-    Info (21061): Implemented 128 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 4 warnings
-    Info: Peak virtual memory: 4825 megabytes
-    Info: Processing ended: Sat Nov 22 11:40:38 2025
-    Info: Elapsed time: 00:00:10
-    Info: Total CPU time (on all processors): 00:00:19
+Warning (21074): Design contains 9 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/sebas/Desktop/p2-arqui2/ce4302-proy02-bilinear-fpga-s2-2025-g2/fpga_bilinear_de1soc.sv Line: 9
+Info (21057): Implemented 1490 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 52 output pins
+    Info (21061): Implemented 1423 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 41 warnings
+    Info: Peak virtual memory: 4847 megabytes
+    Info: Processing ended: Thu Nov 27 23:09:28 2025
+    Info: Elapsed time: 00:00:15
+    Info: Total CPU time (on all processors): 00:00:27
 
 
 +------------------------------------------+

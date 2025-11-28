@@ -22,17 +22,19 @@ module tb_bilinear_downscale_seq;
 
   // DUT
   bilinear_downscale_seq #(
-    .IN_W      (IN_W),
-    .IN_H      (IN_H),
-    .SCALE_NUM (SCALE_NUM),
-    .SCALE_DEN (SCALE_DEN)
-  ) dut (
-    .clk  (clk),
-    .rst_n(rst_n),
-    .start(start),
-    .busy (busy),
-    .done (done)
-  );
+	  .IN_W      (IN_W),
+	  .IN_H      (IN_H),
+	  .SCALE_NUM (SCALE_NUM),
+	  .SCALE_DEN (SCALE_DEN)
+	) dut (
+	  .clk  (clk),
+	  .rst_n(rst_n),
+	  .ce   (1'b1),   // siempre habilitado 
+	  .start(start),
+	  .busy (busy),
+	  .done (done)
+	);
+
 
   // Imagen de entrada / salida esperada
   // Usamos tipo básico reg [7:0] para que Quartus no moleste

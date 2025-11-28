@@ -11,6 +11,7 @@ module bilinear_downscale_seq
 )(
   input  logic clk,
   input  logic rst_n,
+  input  logic ce,      
   input  logic start,
   output logic busy,
   output logic done
@@ -74,24 +75,25 @@ module bilinear_downscale_seq
 
   // FSM secuencial
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      state <= S_IDLE;
-      xo    <= 0;
-      yo    <= 0;
-      done  <= 1'b0;
-      busy  <= 1'b0;
-    end else begin
-      state <= next_state;
-      case (state)
-        S_IDLE: begin
-          done <= 1'b0;
-          busy <= 1'b0;
-          if (start) begin
-            xo   <= 0;
-            yo   <= 0;
-          end
-        end
-
+	  if (!rst_n) begin
+		 state <= S_IDLE;
+		 xo    <= 0;
+		 yo    <= 0;
+		 done  <= 1'b0;
+		 busy  <= 1'b0;
+	  end else if (ce) begin
+		 // Solo avanzamos cuando ce=1
+		 state <= next_state;
+		 case (state)
+			S_IDLE: begin
+			  done <= 1'b0;
+			  busy <= 1'b0;
+			  if (start) begin
+				 xo   <= 0;
+				 yo   <= 0;
+			  end
+			end
+  
         S_INIT: begin
           busy <= 1'b1;
         end
@@ -151,16 +153,17 @@ module bilinear_downscale_seq
         end
 
         S_DONE: begin
-          done <= 1'b1;
-          busy <= 1'b0;
-        end
+			  done <= 1'b1;
+			  busy <= 1'b0;
+			end
 
-        default: ;
-      endcase
-    end
-  end
+			default: ;
+		 endcase
+	  end
+	  // Si ce=0 no entra al case y todos los registros retienen su valor
+	end
 
-  // Lógica de próximo estado
+
   always_comb begin
     next_state = state;
     case (state)

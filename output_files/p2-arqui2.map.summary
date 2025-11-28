@@ -1,11 +1,11 @@
-Analysis & Synthesis Status : Successful - Sat Nov 22 11:40:38 2025
+Analysis & Synthesis Status : Successful - Thu Nov 27 23:09:28 2025
 Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 Revision Name : p2-arqui2
-Top-level Entity Name : bilinear_downscale_simd
+Top-level Entity Name : fpga_bilinear_de1soc
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 72
-Total pins : 5
+Total registers : 241
+Total pins : 67
 Total virtual pins : 0
 Total block memory bits : 0
 Total DSP Blocks : 0

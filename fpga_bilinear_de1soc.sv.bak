@@ -1,0 +1,189 @@
+// fpga_bilinear_de1soc.sv
+`timescale 1ns/1ps
+
+module fpga_bilinear_de1soc
+  import fixed_pkg::*;
+(
+  input  logic        CLOCK_50,
+  input  logic [3:0]  KEY,   // KEY[0]=reset_n, KEY[1]=start, KEY[2]=step
+  input  logic [9:0]  SW,
+  output logic [9:0]  LEDR
+);
+
+  // --------------------------------------------------------------------------
+  // Reset y clock
+  // --------------------------------------------------------------------------
+  logic clk;
+  logic rst_n;
+
+  assign clk   = CLOCK_50;
+  assign rst_n = KEY[0];     // KEY[0] activo en 0: presionado = reset
+
+  // --------------------------------------------------------------------------
+  // Señales del bus hacia dsa_bilinear_top
+  // --------------------------------------------------------------------------
+  logic        bus_wr, bus_rd;
+  logic [7:0]  bus_addr;
+  logic [31:0] bus_wdata;
+  logic [31:0] bus_rdata;
+  logic        bus_ready;
+
+  // Registros internos para guardar STATUS y CYCLES leídos del bus
+  logic [31:0] status_reg;
+  logic [31:0] cycles_reg;
+
+  // Bits decodificados de STATUS
+  wire run_mode_simd = status_reg[0];
+  wire core_busy     = status_reg[1];
+  wire core_done     = status_reg[2];
+
+  // --------------------------------------------------------------------------
+  // Instancia del acelerador
+  // (usa los parámetros que quieras, aquí dejo unos de ejemplo)
+  // --------------------------------------------------------------------------
+  localparam int IN_W      = 16;
+  localparam int IN_H      = 16;
+  localparam int SCALE_NUM = 1;
+  localparam int SCALE_DEN = 2;
+  localparam int LANES     = 4;
+
+  dsa_bilinear_top #(
+    .IN_W      (IN_W),
+    .IN_H      (IN_H),
+    .SCALE_NUM (SCALE_NUM),
+    .SCALE_DEN (SCALE_DEN),
+    .LANES     (LANES)
+  ) u_top (
+    .clk       (clk),
+    .rst_n     (rst_n),
+    .bus_wr    (bus_wr),
+    .bus_rd    (bus_rd),
+    .bus_addr  (bus_addr),
+    .bus_wdata (bus_wdata),
+    .bus_rdata (bus_rdata),
+    .bus_ready (bus_ready)
+  );
+
+  // --------------------------------------------------------------------------
+  // Detección de flancos en los botones de start/step
+  // KEY[1] = start (activo en 0)
+  // KEY[2] = step  (activo en 0)
+  // --------------------------------------------------------------------------
+  logic [2:0] key_prev;          // KEY[3:1] del ciclo anterior
+  wire  [2:0] key_now = KEY[3:1];
+
+  // key_now[0] = KEY[1], key_now[1] = KEY[2]
+  wire start_edge =  key_prev[0] & ~key_now[0]; // 1 -> 0
+  wire step_edge  =  key_prev[1] & ~key_now[1]; // 1 -> 0
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      key_prev <= 3'b111;
+    end else begin
+      key_prev <= key_now;
+    end
+  end
+
+  // --------------------------------------------------------------------------
+  // Máquina simple de bus:
+  //  - Pulsos de escritura CTRL al detectar start/step
+  //  - FSM que va leyendo STATUS y CYCLES periódicamente
+  // --------------------------------------------------------------------------
+  typedef enum logic [1:0] {
+    RD_STATUS_REQ = 2'd0,
+    RD_STATUS_LATCH,
+    RD_CYCLES_REQ,
+    RD_CYCLES_LATCH
+  } rd_state_t;
+
+  rd_state_t rd_state;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      bus_wr     <= 1'b0;
+      bus_rd     <= 1'b0;
+      bus_addr   <= 8'd0;
+      bus_wdata  <= 32'd0;
+      rd_state   <= RD_STATUS_REQ;
+      status_reg <= 32'd0;
+      cycles_reg <= 32'd0;
+    end else begin
+      // valores por defecto (pulsos de 1 ciclo)
+      bus_wr <= 1'b0;
+      bus_rd <= 1'b0;
+
+      // SW[0] = modo SIMD (0=seq, 1=SIMD)
+      // SW[1] = step_mode  (0=continuo, 1=stepping)
+      logic mode_simd;
+      logic step_mode;
+      mode_simd = SW[0];
+      step_mode = SW[1];
+
+      // Prioridad: si hay flanco de botón, generamos escritura CTRL
+      if (start_edge) begin
+        // CTRL write: start
+        // CTRL[0] = start_pulse
+        // CTRL[1] = cfg_mode_simd
+        // CTRL[2] = cfg_step_mode
+        // CTRL[3] = step_pulse
+        bus_addr  <= 8'h00;       // ADDR_CTRL
+        bus_wdata <= 32'd0;
+        bus_wdata[0] <= 1'b1;     // start
+        bus_wdata[1] <= mode_simd;
+        bus_wdata[2] <= step_mode;
+        // step_pulse = 0 en start
+        bus_wr    <= 1'b1;
+      end else if (step_edge) begin
+        // CTRL write: step (solo útil si step_mode=1)
+        bus_addr  <= 8'h00;       // ADDR_CTRL
+        bus_wdata <= 32'd0;
+        bus_wdata[1] <= mode_simd;
+        bus_wdata[2] <= step_mode;
+        bus_wdata[3] <= 1'b1;     // step_pulse
+        bus_wr    <= 1'b1;
+      end else begin
+        // Si no hay escrituras, hacemos lecturas periódicas STATUS/CYCLES
+        case (rd_state)
+          RD_STATUS_REQ: begin
+            bus_addr <= 8'h04;    // ADDR_STATUS
+            bus_rd   <= 1'b1;
+            rd_state <= RD_STATUS_LATCH;
+          end
+
+          RD_STATUS_LATCH: begin
+            status_reg <= bus_rdata;
+            rd_state   <= RD_CYCLES_REQ;
+          end
+
+          RD_CYCLES_REQ: begin
+            bus_addr <= 8'h08;    // ADDR_CYCLES
+            bus_rd   <= 1'b1;
+            rd_state <= RD_CYCLES_LATCH;
+          end
+
+          RD_CYCLES_LATCH: begin
+            cycles_reg <= bus_rdata;
+            rd_state   <= RD_STATUS_REQ;
+          end
+
+          default: rd_state <= RD_STATUS_REQ;
+        endcase
+      end
+    end
+  end
+
+  // --------------------------------------------------------------------------
+  // Salidas a LEDs
+  // --------------------------------------------------------------------------
+  // LEDR[0] = busy, LEDR[1] = done, LEDR[2] = modo con que se lanzó la corrida
+  // LEDR[9:3] = bits bajos del contador de ciclos
+  always_comb begin
+    LEDR       = 10'd0;
+    LEDR[0]    = core_busy;
+    LEDR[1]    = core_done;
+    LEDR[2]    = run_mode_simd;
+    // Mostrar 7 bits bajos de ciclos en LEDR[9:3]
+    LEDR[9:3]  = cycles_reg[6:0];
+  end
+
+endmodule
